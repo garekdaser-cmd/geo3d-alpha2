@@ -3,16 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>geo3d — альфа 0.01</title>
+<title>geo3d — альфа 0.02</title>
 
 <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
 <link rel="stylesheet" href="style.css" />
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 </head>
 <body>
 
 <header id="topbar">
-  <div class="brand">geo3d <span class="ver">alpha 0.01</span></div>
-  <div class="hint" id="hint">Кликните дважды на карте, чтобы задать прямоугольную область (не больше ~700×700 м)</div>
+  <div class="brand">geo3d <span class="ver">alpha 0.02</span></div>
+  <div class="hint" id="hint">Перетащите прямоугольник на карте, чтобы задать область (не больше ~800×800 м)</div>
   <button id="buildBtn" disabled>Построить 3D</button>
   <button id="resetBtn">Сброс</button>
 </header>
@@ -25,7 +34,7 @@
     <div id="sceneOverlay">
       <p>Здесь появится изометрическая 3D-карта выбранной области</p>
     </div>
-    <div id="loading" class="hidden">Загружаю данные OpenStreetMap…</div>
+    <div id="loading" class="hidden">Загружаю данные…</div>
     <canvas id="three-canvas"></canvas>
   </section>
 </main>
@@ -35,8 +44,6 @@
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
-<script src="https://unpkg.com/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
